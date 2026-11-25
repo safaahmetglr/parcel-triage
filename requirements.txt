@@ -1,0 +1,4 @@
+ultralytics>=8.4,<9
+streamlit>=1.67,<2
+pandas>=2.2
+openpyxl>=3.1
