@@ -45,12 +45,12 @@ def download_model():
 # ---------------------------------------------------------------------------
 # Step 1: run the model on one image (slow, so the result is cached)
 # ---------------------------------------------------------------------------
-@st.cache_resource
+@st.cache_resource(show_spinner=False)
 def load_model():
     return YOLO(str(MODEL_PATH))
 
 
-@st.cache_data
+@st.cache_data(show_spinner=False)
 def detect(image_bytes):
     """Return a list of detections: {"label": "damaged" or "normal", "conf": 0-1, "box": [x1, y1, x2, y2]}."""
     image = ImageOps.exif_transpose(Image.open(io.BytesIO(image_bytes))).convert("RGB")
