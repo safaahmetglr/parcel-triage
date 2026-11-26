@@ -1,6 +1,6 @@
 # Parcel Triage – AI-Assisted Parcel Inspection
 
-An Applied AI proof of concept that shows how computer vision can help logistics teams decide which parcels need a closer look. Parcel Triage is an independently developed, personal and non-commercial portfolio project. It uses an existing pre-trained model, [PackageDamage](https://huggingface.co/cvtechniques/PackageDamage) by Evan Ancheta, which was not trained or modified in this project.
+An Applied AI proof of concept that shows how computer vision can help logistics teams decide which parcels need a closer look. Parcel Triage is a personal and non-commercial portfolio project. It uses an existing pre-trained model, [PackageDamage](https://huggingface.co/cvtechniques/PackageDamage) by Evan Ancheta, which was not trained or modified in this project.
 
 ![Parcel Triage demo: upload photos, see detections, change thresholds, download the report](docs/demo.gif)
 
