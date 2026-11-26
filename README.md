@@ -1,6 +1,6 @@
 # Parcel Triage – AI-Assisted Parcel Inspection
 
-An Applied AI proof of concept that shows how computer vision can help logistics teams decide which parcels need a closer look. Parcel Triage is an independently developed, personal and non-commercial portfolio project.
+An Applied AI proof of concept that shows how computer vision can help logistics teams decide which parcels need a closer look. Parcel Triage is a personal and non-commercial portfolio project.
 
 ![Parcel Triage demo: upload photos, see detections, change thresholds, download the report](docs/demo.gif)
 
