@@ -1,6 +1,6 @@
 # Parcel Triage – AI-Assisted Parcel Inspection
 
-An Applied AI proof of concept that shows how computer vision can help logistics teams decide which parcels need a closer look. Parcel Triage is an independently developed, personal and non-commercial portfolio project.
+An Applied AI proof of concept that shows how computer vision can help logistics teams decide which parcels need a closer look. Parcel Triage is an independently developed, personal and non-commercial portfolio project. It uses an existing pre-trained model, [PackageDamage](https://huggingface.co/cvtechniques/PackageDamage) by Evan Ancheta, which was not trained or modified in this project.
 
 ![Parcel Triage demo: upload photos, see detections, change thresholds, download the report](docs/demo.gif)
 
@@ -99,6 +99,21 @@ No additional model training or external AI service is required, and photos are 
 
 **Technologies:** Python, Streamlit, YOLO, Ultralytics, Pandas.
 
+## The Model
+
+Parcel Triage does not include a model of its own. It uses an existing, publicly available model and runs it unchanged.
+
+| | |
+|---|---|
+| **Model** | [PackageDamage](https://huggingface.co/cvtechniques/PackageDamage) on Hugging Face |
+| **Author** | Evan Ancheta (`cvtechniques`), as named on the model card |
+| **Architecture** | YOLO11n object detection ([Ultralytics](https://github.com/ultralytics/ultralytics)), fine-tuned by its author from COCO weights |
+| **Detects** | Two classes: `damaged` and `normal` parcels |
+| **Training data** | Two Roboflow Universe package-detection datasets, as listed on the model card |
+| **Used here** | Downloaded from Hugging Face at a pinned revision (`fd5c469`) and checked against a SHA-256 checksum. Not retrained, fine-tuned or otherwise modified |
+
+What this project adds is everything around the model: the decision rules, adjustable thresholds, interface and reporting. The model card reports the author's own evaluation results. They were not reproduced here and do not describe how the model performs on other photos.
+
 ## Getting Started
 
 ```
@@ -144,7 +159,7 @@ This version also has no photo-quality check, so blurry or dark photos are proce
 
 This project was developed as a personal, non-commercial portfolio proof of concept.
 
-The application uses the pre-trained [PackageDamage](https://huggingface.co/cvtechniques/PackageDamage) model and the [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) framework. Credit belongs to their respective developers.
+The application uses the pre-trained [PackageDamage](https://huggingface.co/cvtechniques/PackageDamage) model by Evan Ancheta and the [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) framework. Credit for the model and the framework belongs to their respective developers; neither was developed in this project.
 
 The application source code is released under the GNU AGPL-3.0 licence (see `LICENSE`). PackageDamage is labelled MIT on Hugging Face, although the applicable Ultralytics licensing terms should also be considered. The model card also lists two Roboflow datasets without stating their licences, and describes the model as intended for research and experimentation, to be used with human oversight.
 
